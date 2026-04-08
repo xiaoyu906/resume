@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王志强 | 电商与新媒体运营专家</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #F7F6F2;
+            --text-main: #1A1A1A;
+            --text-muted: #5A5A5A;
+            --accent: #D34B32; /* Warm subtle brick red for editorial accent */
+            --border: rgba(26, 26, 26, 0.15);
+            --serif: 'Noto Serif SC', 'Songti SC', serif;
+            --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+            --spacing-section: 8vw;
+            --spacing-element: 2rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--sans);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, .serif {
+            font-family: var(--serif);
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 4vw;
+        }
+
+        /* --- 1. Hero Section --- */
+        .hero {
+            padding-top: 15vh;
+            padding-bottom: 8vh;
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-role {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .hero-role::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--text-muted);
+        }
+
+        .hero-name {
+            font-size: clamp(4rem, 10vw, 8rem);
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-value {
+            font-family: var(--serif);
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            line-height: 1.4;
+            max-width: 900px;
+            color: var(--text-main);
+            margin-bottom: 4rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .cta-primary {
+            display: inline-flex;
+            background-color: var(--text-main);
+            color: var(--bg-color);
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            text-decoration: none;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .cta-primary:hover {
+            background-color: var(--accent);
+        }
+
+        .cta-secondary {
+            display: inline-flex;
+            color: var(--text-main);
+            padding: 1rem 0;
+            font-size: 1.1rem;
+            text-decoration: none;
+            border-bottom: 1px solid var(--text-main);
+            transition: opacity 0.3s ease;
+        }
+
+        .cta-secondary:hover {
+            opacity: 0.6;
+        }
+
+        /* --- 2. Proof Strip --- */
+        .proof-strip {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 3rem 0;
+            margin-bottom: var(--spacing-section);
+        }
+
+        .proof-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .proof-item {
+            text-align: center;
+            border-right: 1px solid var(--border);
+        }
+
+        .proof-item:last-child {
+            border-right: none;
+        }
+
+        .proof-number {
+            font-family: var(--serif);
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .proof-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* --- 3. Featured Results --- */
+        .section-header {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px solid var(--text-main);
+            padding-bottom: 1rem;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+            margin-bottom: var(--spacing-section);
+        }
+
+        .card {
+            background: transparent;
+            border: 1px solid var(--border);
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--text-main);
+        }
+
+        /* Asymmetrical layout for cards */
+        .card:nth-child(1) { grid-column: 1 / 9; }
+        .card:nth-child(2) { grid-column: 9 / 13; }
+        .card:nth-child(3) { grid-column: 3 / 11; margin-top: 2rem; }
+
+        .card-title {
+            font-family: var(--serif);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card-meta {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        @media(min-width: 768px) {
+            .card:nth-child(1) .card-meta {
+                grid-template-columns: 1fr 1fr;
+            }
+            .card:nth-child(3) .card-meta {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .meta-block {
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+        }
+
+        .meta-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .meta-content {
+            font-size: 1rem;
+            color: var(--text-main);
+        }
+
+        .card-result {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--text-main);
+        }
+
+        .result-highlight {
+            font-family: var(--serif);
+            font-size: 3rem;
+            line-height: 1;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* --- 4. Experience --- */
+        .experience-list {
+            margin-bottom: var(--spacing-section);
+        }
+
+        .exp-item {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            padding: 3rem 0;
+            border-bottom: 1px solid var(--border);
+            align-items: start;
+        }
+
+        .exp-item:first-child {
+            border-top: 1px solid var(--border);
+        }
+
+        .exp-meta {
+            padding-right: 2rem;
+        }
+
+        .exp-date {
+            font-family: var(--sans);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .exp-company {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+        }
+
+        .exp-role {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .exp-details {
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        /* --- 5. About --- */
+        .about-section {
+            padding: var(--spacing-section) 0;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-text {
+            font-family: var(--serif);
+            font-size: clamp(1.2rem, 2.5vw, 2rem);
+            line-height: 1.8;
+            color: var(--text-main);
+        }
+
+        .about-text strong {
+            font-weight: normal;
+            color: var(--accent);
+        }
+
+        /* --- 6. Contact --- */
+        .contact-section {
+            background-color: var(--text-main);
+            color: var(--bg-color);
+            padding: var(--spacing-section) 0;
+            text-align: center;
+        }
+
+        .contact-title {
+            font-family: var(--serif);
+            font-size: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-link {
+            color: var(--bg-color);
+            text-decoration: none;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .contact-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: currentColor;
+            transition: transform 0.3s ease;
+            transform-origin: right;
+            transform: scaleX(1);
+        }
+
+        .contact-link:hover::after {
+            transform-origin: left;
+            transform: scaleX(0);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 1024px) {
+            .card:nth-child(1), .card:nth-child(2), .card:nth-child(3) {
+                grid-column: 1 / -1;
+                margin-top: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .proof-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .proof-item {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                padding-bottom: 2rem;
+            }
+            .proof-item:last-child {
+                border-bottom: none;
+                padding-bottom: 0;
+            }
+            .exp-item {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .contact-info {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            .hero-actions {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Hero -->
+    <main class="container">
+        <section class="hero">
+            <div class="hero-role">全链路电商与新媒体运营专家</div>
+            <h1 class="hero-name">王志强</h1>
+            <p class="hero-value">
+                融合5年电商与4年新媒体实战经验，擅长短视频矩阵搭建与 AI 提效。<br>
+                以精准数据分析为导向，驱动千川流量投放与内容共创，深度打造千万级 GMV 增长引擎。
+            </p>
+            <div class="hero-actions">
+                <a href="#contact" class="cta-primary">发起商务合作</a>
+                <a href="#work" class="cta-secondary">探索核心商业案例</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 2. Proof Strip -->
+    <div class="proof-strip">
+        <div class="container proof-grid">
+            <div class="proof-item">
+                <div class="proof-number">Top 1</div>
+                <div class="proof-text">3个月打造家装类目唯一“黑标”</div>
+            </div>
+            <div class="proof-item">
+                <div class="proof-number">10W+</div>
+                <div class="proof-text">单账户月消耗与精准放量</div>
+            </div>
+            <div class="proof-item">
+                <div class="proof-number">认证</div>
+                <div class="proof-text">巨量引擎官方认证信息优化师</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Featured Results / Selected Work -->
+    <section id="work" class="container">
+        <h2 class="section-header">Selected Work <span>[01]</span></h2>
+        
+        <div class="featured-grid">
+            <!-- Card 1 -->
+            <div class="card">
+                <h3 class="card-title">抖音家装辅材品牌：从0到1的标杆突围</h3>
+                <div class="card-meta">
+                    <div class="meta-block">
+                        <div class="meta-label">Context (商业背景)</div>
+                        <div class="meta-content">固邦特胶业抖音店铺冷启动，面临家装辅材类目流量红海竞争，亟需抢占类目高地并建立品牌认知。</div>
+                    </div>
+                    <div class="meta-block">
+                        <div class="meta-label">Ownership (核心职责)</div>
+                        <div class="meta-content">主导店铺从0到1整体运营，独立负责千川/随心推精准投放模型搭建，并全链路把控种草视频脚本撰写与拍摄剪辑。</div>
+                    </div>
+                </div>
+                <div class="card-result">
+                    <div class="meta-label">Business Result (业绩成果)</div>
+                    <span class="result-highlight">千万级</span>
+                    <div class="meta-content">3个月内完成类目首个<strong>“黑标”</strong>认证。实现个人单账户月消耗突破 <strong>10W+</strong>，优化直播间ROI，最终达成月百万、年千万级超额产值。</div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <h3 class="card-title">TikTok Shop：内容与流量双擎增长</h3>
+                <div class="card-meta">
+                    <div class="meta-block">
+                        <div class="meta-label">Context & Ownership</div>
+                        <div class="meta-content">盛成科技TK店铺拓展期。搭建KOC/KOL商务合作体系，主导短视频从策划到投放全链路，优化客服SOP。</div>
+                    </div>
+                </div>
+                <div class="card-result">
+                    <div class="meta-label">Business Result (业绩成果)</div>
+                    <span class="result-highlight">+30%</span>
+                    <div class="meta-content">通过达人内容共创与爆款视频打造，实现店铺月均GMV跃升 <strong>30%+</strong>，店铺自然流量显著增长，好评率稳定提升至 <strong>95%</strong>。</div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <h3 class="card-title">教培行业：B2B 高转化线索体系构建</h3>
+                <div class="card-meta">
+                    <div class="meta-block">
+                        <div class="meta-label">Context & Ownership</div>
+                        <div class="meta-content">泰爱连连教育科技线上销售线索紧缺。从0搭建抖音平台投放框架与人群定向，建立线索跟踪机制。</div>
+                    </div>
+                    <div class="meta-block">
+                        <div class="meta-label">Business Result (业绩成果)</div>
+                        <div class="meta-content">深度挖掘并精准定位深层潜在客户，完成销售线索从0-1体系搭建。通过数据拆解优化策略，成功达成预期 <strong>ROI</strong> 目标。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Experience -->
+    <section class="container">
+        <h2 class="section-header">Experience <span>[02]</span></h2>
+        
+        <div class="experience-list">
+            <div class="exp-item">
+                <div class="exp-meta">
+                    <div class="exp-date">2025.04 — 2026.02</div>
+                </div>
+                <div>
+                    <h3 class="exp-company">深圳市盛成科技有限公司</h3>
+                    <div class="exp-role">TK 运营</div>
+                    <div class="exp-details">负责 TikTok Shop 店铺日常运营及 KOC/KOL 商务合作体系搭建。主导短视频全链路运营，统筹客服与订单处理SOP，深度参与平台活动策划。</div>
+                </div>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-meta">
+                    <div class="exp-date">2024.03 — 2025.02</div>
+                </div>
+                <div>
+                    <h3 class="exp-company">泰爱连连 (深圳) 教育科技有限公司</h3>
+                    <div class="exp-role">新媒体运营</div>
+                    <div class="exp-details">搭建企业线上销售线索体系，完成抖音投放框架构建与素材测试。形成标准化短视频内容产出流程，优化核心指标提升投产比。</div>
+                </div>
+            </div>
+
+            <div class="exp-item">
+                <div class="exp-meta">
+                    <div class="exp-date">2022.05 — 2024.02</div>
+                </div>
+                <div>
+                    <h3 class="exp-company">深圳市固邦特胶业有限公司</h3>
+                    <div class="exp-role">运营主管</div>
+                    <div class="exp-details">独立负责抖音千川、随心推投放及预算把控。主导胶水类目抖音店铺从0到1运营，开展竞品分析与用户调研，制定产品组合及直播间转化策略。</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. About -->
+    <section class="container">
+        <h2 class="section-header">About <span>[03]</span></h2>
+        <div class="about-section">
+            <p class="about-text">
+                我具备深厚的 <strong>5年电商</strong> 与 <strong>4年新媒体</strong> 实战底蕴。<br><br>
+                不仅仅是执行者，更是商业目标的拆解者。从底层逻辑搭建短视频矩阵，运用 <strong>AI 提效</strong>赋能内容产出。精通千川、随心推、DOU+ 等全域投放链路，拥有巨量引擎官方认证。深度参与千万级 GMV 直播间操盘，坚持以数据为尺，以内容为骨，实现真正的品效合一。
+            </p>
+        </div>
+    </section>
+
+    <!-- 6. Contact -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="contact-title serif">Let's build something.</h2>
+            <div class="contact-info">
+                <a href="tel:17777354996" class="contact-link">177 7735 4996</a>
+                <a href="mailto:991178113@qq.com" class="contact-link">991178113@qq.com</a>
+                <span>广东 · 深圳</span>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
